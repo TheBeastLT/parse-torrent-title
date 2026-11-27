@@ -19,6 +19,24 @@ fn should_detect_extended_in_the_title_when_separated() {
     );
 }
 
+/// should detect extended before a bracketed year
+#[test]
+fn should_detect_extended_before_a_bracketed_year() {
+    assert_includes(
+        "Ghostbusters Extended (2016) 2160p AI UHD 48FPS AV1 SDR DTS-HD 5.1 Eng_Marjenbo",
+        json!({ "title": "Ghostbusters", "year": 2016, "extended": true }),
+    );
+}
+
+/// should detect extended before a dotted year
+#[test]
+fn should_detect_extended_before_a_dotted_year() {
+    assert_includes(
+        "The.Town.Extended.2010.1080p.BluRay.x264.AAC.5.1-POOP",
+        json!({ "title": "The Town", "year": 2010, "extended": true }),
+    );
+}
+
 /// should not detect extended when the release is not flagged as such
 #[test]
 fn should_not_detect_extended_when_the_release_is_not_flagged_as_such() {

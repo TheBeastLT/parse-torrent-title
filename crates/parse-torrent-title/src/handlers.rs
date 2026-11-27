@@ -196,6 +196,9 @@ pub fn add_defaults(parser: &mut Parser, exclude: &[&str]) {
         Options::new().remove(true),
     );
 
+    // Extended
+    p.regex("extended", r"\bExtended(?=[ .][([]?(?:19\d|20[012])\d\b)", "i", boolean(), Options::new());
+
     // Year
     p.regex("date", r"(?<=\W|^)([([]?(?:19[6-9]|20[012])[0-9]([. \-/\\])(?:0[1-9]|1[012])\2(?:0[1-9]|[12][0-9]|3[01])[)\]]?)(?=\W|$)", "", date("%Y %m %d"), Options::new().remove(true));
     p.regex("date", r"(?<=\W|^)([([]?(?:0[1-9]|[12][0-9]|3[01])([. \-/\\])(?:0[1-9]|1[012])\2(?:19[6-9]|20[012])[0-9][)\]]?)(?=\W|$)", "", date("%d %m %Y"), Options::new().remove(true));
