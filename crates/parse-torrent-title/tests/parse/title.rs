@@ -1274,3 +1274,48 @@ fn a_little_bit_french_slightly_french_1949() {
         json!({ "title": "A little bit French / Let's fall in love! / Slightly French / Let's Fall in Love", "year": 1949 }),
     );
 }
+
+/// should keep a decimal movie number joined by a plus in the title
+#[test]
+fn should_keep_a_decimal_movie_number_joined_by_a_plus_in_the_title() {
+    assert_includes(
+        "[Anime Land] Evangelion 3.0+1.0 Thrice Upon a Time (BDRip 1080p Hi10P TrueHD) [13EFDF04]",
+        json!({ "title": "Evangelion 3.0+1.0 Thrice Upon a Time" }),
+    );
+}
+
+/// should take the english title after a chinese title before a complete tv episode range
+#[test]
+fn should_take_the_english_title_after_a_chinese_title_before_a_complete_tv_episode_range() {
+    assert_includes(
+        "[DBD-Raws][吊带袜天使/Panty & Stocking with Garterbelt][01-13TV全集+SP+特典映像][1080P][BDRip][HEVC-10bit][日英双语][简繁外挂][FLACx2][MKV](Dual-Audio)",
+        json!({ "title": "Panty & Stocking with Garterbelt" }),
+    );
+}
+
+/// should take the title before a chinese title before a complete tv episode range
+#[test]
+fn should_take_the_title_before_a_chinese_title_before_a_complete_tv_episode_range() {
+    assert_includes(
+        "[DBD-Raws][BanG Dream! Ave Mujica/颂乐人偶][01-13TV全集+特典映像][1080P][BDRip][HEVC-10bit][简繁日双语外挂][FLAC][MKV]",
+        json!({ "title": "BanG Dream! Ave Mujica" }),
+    );
+}
+
+/// should take the title before a complete tv episode range after a resolution group
+#[test]
+fn should_take_the_title_before_a_complete_tv_episode_range_after_a_resolution_group() {
+    assert_includes(
+        "[1080P][DBD-Raws][奥林匹斯星传/Olympus Guardian][01-39TV全集][HEVC-10bit][AC3][MKV](올림포스 가디언)",
+        json!({ "title": "Olympus Guardian" }),
+    );
+}
+
+/// should take the title before a complete tv episode range and a region version
+#[test]
+fn should_take_the_title_before_a_complete_tv_episode_range_and_a_region_version() {
+    assert_includes(
+        "[DBD-Raws][亲爱一族/DearS][01-13TV全集][美版/USA.Ver][1080P][BDRip][HEVC-10bit][简繁外挂][FLACx2][MKV](ディアーズ)",
+        json!({ "title": "DearS" }),
+    );
+}

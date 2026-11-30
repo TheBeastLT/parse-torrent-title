@@ -2353,3 +2353,54 @@ fn should_detect_a_bare_4x3_episode_code_as_episode() {
 fn should_detect_a_4x3_episode_code_before_a_bracketed_resolution_as_episode() {
     assert_includes("Last Week Tonight with John Oliver 4x3 (720p-HDTV-x264-BFF)", json!({ "episode": 3 }));
 }
+
+/// should not read a decimal movie number joined by a plus as episodes
+#[test]
+fn should_not_read_a_decimal_movie_number_joined_by_a_plus_as_episodes() {
+    assert_missing("Evangelion 3.0+1.0 Thrice Upon a Time (2021) [Dual Audio] [Krycek7o2]", &["episodes"]);
+}
+
+/// should not read a dotted decimal movie number joined by a plus as episodes
+#[test]
+fn should_not_read_a_dotted_decimal_movie_number_joined_by_a_plus_as_episodes() {
+    assert_missing("Evangelion.3.0+1.01.Thrice.Upon.A.Time.2021.1080p.UHD.BluRay.DDP5.1.x264-VARYG", &["episodes"]);
+}
+
+/// should not read a spaced decimal movie number joined by a plus as episodes
+#[test]
+fn should_not_read_a_spaced_decimal_movie_number_joined_by_a_plus_as_episodes() {
+    assert_missing("[RUDY] Evangelion 3.0 + 1.0 Thrice Upon a Time (2022) [2160p HEVC FLAC] JPBD Remux", &["episodes"]);
+}
+
+/// should not read audio channels joined by a plus as episodes
+#[test]
+fn should_not_read_audio_channels_joined_by_a_plus_as_episodes() {
+    assert_missing("This.Is.England.2006.1080p.BluRay.AAC5.1+2.0.x265.10-bit-KSPEncodes.mkv", &["episodes"]);
+}
+
+/// should not read spaced audio channels joined by a plus as episodes
+#[test]
+fn should_not_read_spaced_audio_channels_joined_by_a_plus_as_episodes() {
+    assert_missing(
+        "[naiyas] Birthday Wonderland (2019) [BD 1080p HEVC-10 qaac 5.1 + 2.0 Dual Audio][CC].mkv",
+        &["episodes"],
+    );
+}
+
+/// should detect an episode range glued to a complete tv marker
+#[test]
+fn should_detect_an_episode_range_glued_to_a_complete_tv_marker() {
+    assert_includes(
+        "[DBD-Raws][Dog Days 第一季/Dog Days S1][01-13TV全集][1080P][BDRip][HEVC-10bit][简体内封][FLAC][MKV](犬勇者物语/狗日)",
+        json!({ "episodes": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] }),
+    );
+}
+
+/// should detect an episode range glued to a complete marker without tv
+#[test]
+fn should_detect_an_episode_range_glued_to_a_complete_marker_without_tv() {
+    assert_includes(
+        "[DBD-Raws][机动战士高达 第08MS小队/Mobile Suit Gundam: The 08th MS Team][01-11全集+SP][1080P][BDRip][HEVC-10bit][简繁内封][FLACx2][MKV](機動戦士ガンダム 第08MS小隊/Kidou Senshi Gundam: Dai 08 MS Shoutai)",
+        json!({ "episodes": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }),
+    );
+}

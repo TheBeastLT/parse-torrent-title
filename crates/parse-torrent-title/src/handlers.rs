@@ -802,7 +802,7 @@ pub fn add_defaults(parser: &mut Parser, exclude: &[&str]) {
     );
     p.regex(
         "episodes",
-        r"(?<!(?:seasons?|series|[Сс]езони?)\W*)(?:[ .([-]|^)(\d{1,3}(?:[ .]?[,&+~][ .]?\d{1,3})+)(?:[ .)\]-]|$)",
+        r"(?<!(?:seasons?|series|[Сс]езони?)\W*)(?:[ ([-]|(?<!\d)\.|^)(\d{1,3}(?:[ .]?[,&+~][ .]?\d{1,3})+)(?:[ )\]-]|\.(?!\d)|$)",
         "i",
         range(),
         Options::new(),
@@ -1030,6 +1030,7 @@ pub fn add_defaults(parser: &mut Parser, exclude: &[&str]) {
     });
     p.regex("episodes", r"(?<!(?:audio|subtitles?|season|movie|film)\W*|\b\d{1,3}(?: -|\.) .*|\([^)]*)(?:^|[ ._])#(\d{1,3})(?![.,]?\d)(?=[ ._\])]|$)", "i", array(integer()), Options::new().skip_if_after(&["date"]));
     p.regex("episodes", r"第(\d{1,4}(?:-\d{1,4})?)[話话集]", "", range(), Options::new());
+    p.regex("episodes", r"\[(\d{1,4}-\d{1,4})(?:TV)?全集", "", range(), Options::new());
     p.regex("episodes", r"\bphase[ .](\d{2,3})\b", "i", array(integer()), Options::new());
 
     // the parsed episode written as `12.5`: an episode inserted after 12, i.e. a recap or special
