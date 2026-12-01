@@ -955,7 +955,7 @@ pub fn add_defaults(parser: &mut Parser, exclude: &[&str]) {
 
     // can be both absolute episode and season+episode in format 101
     let separated_episode = Regex::lazy(
-        r"(?<!movie\W*|film\W*|^)(?:[ .]+-[ .]+\d{1,4}(?:a|b|v\d)?[ .]*[([][ .]*(?!\d+-[a-z]+\))|[ .]+-[ .]+|[([][ .]*(?!\d+-[a-z]+\)))(?![2-7]\.[01][)\]])(\d{1,4})(?![. _]?(?:-?й)?[. _]?(?:[Сс]езон|sez(?:on)?\b)(?![. _]?finali))(?:a|b|v\d|\.\d)?(?:\W|$)(?!movie|film|фильм|\d+)",
+        r"(?<!movie\W*|film\W*|^)(?:[ .]+-[ .]+\d{1,4}(?:a|b|v\d)?[ .]*[([][ .]*(?!\d+-[a-z]+\))|[ .]+-[ .]+|[([][ .]*(?!\d+-[a-z]+\)))(?![2-7]\.[01][)\]])(\d{1,4})(?![. _]?(?:-?й)?[. _]?(?:[Сс]езон|sez(?:on)?\b)(?![. _]?finali))(?:a|b|v\d|\.[1-9]|(?<=\d\d)\.0)?(?:\W|$)(?!movie|film|фильм|\d+)",
         "gi",
     );
     let leading_episode = Regex::lazy(

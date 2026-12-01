@@ -2428,3 +2428,33 @@ fn should_detect_an_episode_range_glued_to_a_complete_marker_without_tv() {
         json!({ "episodes": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }),
     );
 }
+
+/// should not read a single digit decimal movie number after a dash as an episode
+#[test]
+fn should_not_read_a_single_digit_decimal_movie_number_after_a_dash_as_an_episode() {
+    assert_missing("Evangelion - 1.0 You Are (Not) Alone (2007).mkv", &["episodes"]);
+}
+
+/// should not read a numbered film cut after a dash as an episode
+#[test]
+fn should_not_read_a_numbered_film_cut_after_a_dash_as_an_episode() {
+    assert_missing("The Bad Batch - 1.0 Aftermath Film Cut v2 1080p.mkv", &["episodes"]);
+}
+
+/// should not read stereo channels after a dash as an episode
+#[test]
+fn should_not_read_stereo_channels_after_a_dash_as_an_episode() {
+    assert_missing("The Sopranos Complete Series (S01 - S06) 1080p 5.1 - 2.0 x264 Phun Psyz", &["episodes"]);
+}
+
+/// should detect a zero padded episode with a zero decimal after a dash
+#[test]
+fn should_detect_a_zero_padded_episode_with_a_zero_decimal_after_a_dash() {
+    assert_includes("(Hi10)_Air_Gear_-_21.0_(480p)_(joseole99).mkv", json!({ "episodes": [21] }));
+}
+
+/// should detect a long episode number with a zero decimal after a dash
+#[test]
+fn should_detect_a_long_episode_number_with_a_zero_decimal_after_a_dash() {
+    assert_includes("[ASW] Detective Conan - 1039.0 [1080p HEVC x265 10Bit][AAC]", json!({ "episodes": [1039] }));
+}

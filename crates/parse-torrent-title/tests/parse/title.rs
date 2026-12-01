@@ -1319,3 +1319,12 @@ fn should_take_the_title_before_a_complete_tv_episode_range_and_a_region_version
         json!({ "title": "DearS" }),
     );
 }
+
+/// should keep a single digit decimal movie number after a dash in the title
+#[test]
+fn should_keep_a_single_digit_decimal_movie_number_after_a_dash_in_the_title() {
+    assert_includes(
+        "Evangelion - 1.0 You Are (Not) Alone (2007).mkv",
+        json!({ "title": "Evangelion - 1.0 You Are (Not) Alone" }),
+    );
+}
