@@ -1881,6 +1881,30 @@ fn should_not_detect_episode_from_bracketed_audio_channels() {
     assert_missing("Deadpool (2016) [2160p] [7.1 AAC ENG] [5.1 AAC ENG FRE GER ITA SPA] [COMMENTARY]", &["episodes"]);
 }
 
+/// should not detect season and episode from parenthesized 6.1 audio channels
+#[test]
+fn should_not_detect_season_and_episode_from_parenthesized_6_1_audio_channels() {
+    assert_missing("The Haunting 1999 DVD Remux DTS ES (6.1)", &["seasons", "episodes"]);
+}
+
+/// should not detect season and episode from a second language audio channels
+#[test]
+fn should_not_detect_season_and_episode_from_a_second_language_audio_channels() {
+    assert_missing("Epic(2013) 1080p[Dual Audio][ENG(5.1)-HINDI(5.1)]~{PHDR}~", &["seasons", "episodes"]);
+}
+
+/// should not detect season and episode from a second language 2.0 audio channels
+#[test]
+fn should_not_detect_season_and_episode_from_a_second_language_2_0_audio_channels() {
+    assert_missing("Cars 2 (2011)1080p BluRay x264 [Dual Audio] [ENG(5.1)-HINDI(2.0)", &["seasons", "episodes"]);
+}
+
+/// should not detect episode from dotted language audio channels
+#[test]
+fn should_not_detect_episode_from_dotted_language_audio_channels() {
+    assert_missing("Turbo.2013.ITA(5.1).ENG(5.1).1080p.mkv", &["seasons", "episodes"]);
+}
+
 /// should detect episode range with thru
 #[test]
 fn should_detect_episode_range_with_thru() {

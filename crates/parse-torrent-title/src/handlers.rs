@@ -637,7 +637,13 @@ pub fn add_defaults(parser: &mut Parser, exclude: &[&str]) {
     p.regex("seasons", r"(?<=[a-z]\.)(\d{1,2})\.ser\.\d{1,3}(?=\.)", "i", array(integer()), Options::new());
     p.regex("seasons", r"(?:^|[ ._-])(\d{1,2})EP?\d{2,3}(?=[ ._-]|$)", "i", array(integer()), Options::new());
     p.regex("seasons", r"\bs\.(\d{1,2})[ .]ep\.\d{1,4}", "i", array(integer()), Options::new());
-    p.regex("seasons", r"[[(](\d{1,2})\.(?!5[)\]])\d{1,3}[)\]]", "", array(integer()), Options::new());
+    p.regex(
+        "seasons",
+        r"[[(](?![2-7]\.[01][)\]])(\d{1,2})\.(?!5[)\]])\d{1,3}[)\]]",
+        "",
+        array(integer()),
+        Options::new(),
+    );
     p.regex("seasons", r"-\s?(\d{1,2})\.\d{2,3}\s?-", "", array(integer()), Options::new());
     p.regex("seasons", r"^(\d{1,2})\.\d{2,3} - ", "", array(integer()), Options::new().skip_if_before(&["resolution"]));
     p.regex(
@@ -856,7 +862,13 @@ pub fn add_defaults(parser: &mut Parser, exclude: &[&str]) {
         array(integer()),
         Options::new(),
     );
-    p.regex("episodes", r"[[(]\d{1,2}\.(?!5[)\]])(\d{1,3})[)\]]", "", array(integer()), Options::new());
+    p.regex(
+        "episodes",
+        r"[[(](?![2-7]\.[01][)\]])\d{1,2}\.(?!5[)\]])(\d{1,3})[)\]]",
+        "",
+        array(integer()),
+        Options::new(),
+    );
     p.regex("episodes", r"(?:^|[ ._-])\d{1,2}EP?(\d{2,3})(?=[ ._-]|$)", "i", array(integer()), Options::new());
     p.regex("episodes", r"\b[Ss](?:eason\W?)?\d{1,2}[ .](\d{1,2})\b", "", array(integer()), Options::new());
     p.regex(
@@ -943,7 +955,7 @@ pub fn add_defaults(parser: &mut Parser, exclude: &[&str]) {
 
     // can be both absolute episode and season+episode in format 101
     let separated_episode = Regex::lazy(
-        r"(?<!movie\W*|film\W*|^)(?:[ .]+-[ .]+\d{1,4}(?:a|b|v\d)?[ .]*[([][ .]*(?!\d+-[a-z]+\))|[ .]+-[ .]+|[([][ .]*(?!\d+-[a-z]+\)))(\d{1,4})(?![. _]?(?:-?й)?[. _]?(?:[Сс]езон|sez(?:on)?\b)(?![. _]?finali))(?:a|b|v\d|\.\d)?(?:\W|$)(?!movie|film|фильм|\d+)",
+        r"(?<!movie\W*|film\W*|^)(?:[ .]+-[ .]+\d{1,4}(?:a|b|v\d)?[ .]*[([][ .]*(?!\d+-[a-z]+\))|[ .]+-[ .]+|[([][ .]*(?!\d+-[a-z]+\)))(?![2-7]\.[01][)\]])(\d{1,4})(?![. _]?(?:-?й)?[. _]?(?:[Сс]езон|sez(?:on)?\b)(?![. _]?finali))(?:a|b|v\d|\.\d)?(?:\W|$)(?!movie|film|фильм|\d+)",
         "gi",
     );
     let leading_episode = Regex::lazy(
