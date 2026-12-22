@@ -26,6 +26,7 @@ static ALT_TITLES: LazyLock<Regex> = LazyLock::new(|| {
     Regex::lazy(&format!("[^/|(]*[{n}][^/|]*[/|]|[/|][^/|(]*[{n}][^/|]*"), "g")
 });
 static ACCENTED_LATIN: LazyLock<Regex> = LazyLock::new(|| Regex::lazy(&format!("[{ACCENTED_LATIN_CHARS}]"), ""));
+static LATIN_OR_WITHOUT_LETTERS: LazyLock<Regex> = LazyLock::new(|| Regex::lazy(r"[a-zA-Z]|^\P{L}*$", "u"));
 static NOT_ONLY_NON_ENGLISH: LazyLock<Regex> = LazyLock::new(|| {
     let n = non_english_chars();
     Regex::lazy(&format!("(?<=[a-zA-Z][^{n}]+)[{n}].*[{n}]|[{n}].*[{n}](?=[^{n}]+[a-zA-Z])"), "g")
@@ -651,12 +652,12 @@ impl Parser {
     }
 }
 
-/// Prefers the alternative titles without accented chars.
+/// Prefers the alternative titles without accented chars, unless they are all in another script.
 fn remove_accented_alt_titles(title: &str) -> String {
     let titles = ALT_TITLE_SEPARATOR.split(title);
     let plain_titles: Vec<&str> =
         titles.iter().copied().flatten().filter(|alias| !ACCENTED_LATIN.is_match(alias)).collect();
-    if !plain_titles.is_empty() && plain_titles.len() < titles.len() {
+    if plain_titles.len() < titles.len() && plain_titles.iter().any(|alias| LATIN_OR_WITHOUT_LETTERS.is_match(alias)) {
         plain_titles.join(" / ")
     } else {
         title.to_owned()

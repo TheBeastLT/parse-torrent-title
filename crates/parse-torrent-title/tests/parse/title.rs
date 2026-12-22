@@ -1328,3 +1328,30 @@ fn should_keep_a_single_digit_decimal_movie_number_after_a_dash_in_the_title() {
         json!({ "title": "Evangelion - 1.0 You Are (Not) Alone" }),
     );
 }
+
+/// should keep an accented title before a korean title
+#[test]
+fn should_keep_an_accented_title_before_a_korean_title() {
+    assert_includes(
+        "Bitva o Inčchon / 인천상륙작전 (CZ)(2016)(1080p)",
+        json!({ "title": "Bitva o Inčchon / 인천상륙작전", "year": 2016 }),
+    );
+}
+
+/// should keep an accented title before a hebrew title
+#[test]
+fn should_keep_an_accented_title_before_a_hebrew_title() {
+    assert_includes(
+        "Атташе / The Attaché / הנספח / Сезон: 1 / Серии: 1-10 из 10 [2019, TVRip] Original + Rus Sub",
+        json!({ "title": "The Attaché / הנספח", "season": 1 }),
+    );
+}
+
+/// should keep an accented title before a persian title
+#[test]
+fn should_keep_an_accented_title_before_a_persian_title() {
+    assert_includes(
+        "Аршин Мал Алан / Arşın mal alan / آرشین مال [1945, SATRip-AVC] [Раскрашенная версия] DVO",
+        json!({ "title": "Arşın mal alan / آرشین مال", "year": 1945 }),
+    );
+}
